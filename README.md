@@ -147,6 +147,7 @@ main Decrypt encr2 example.txt.encR
 
 我使用 **GPLv3** 开源协议，因为依赖项目中有使用 GPL 协议的组件。  
 **且我不希望此项目被修改后闭源。**  
+例外：`assets` 下的图标均提取自 imageres.dll，不在开源协议范围内，且将在下一个版本中替换。  
 
 ### 🤝 贡献者
 
