@@ -64,6 +64,8 @@ HyEncSK/                    # 项目根目录
 │   └── util/               # │   └── 其他实用工具
 ├── ivs/                    # ├── 旧版（legacy）固定 IV
 └── keys/                   # └── 密钥文件（64 位 HEX）
+                            # 
+..._Error.sh                # 对应部件的错误处理或警告文本
 ```
 
 ## 🛠️ 安装
@@ -147,7 +149,7 @@ main Decrypt encr2 example.txt.encR
 
 我使用 **GPLv3** 开源协议，因为依赖项目中有使用 GPL 协议的组件。  
 **且我不希望此项目被修改后闭源。**  
-例外：`assets` 下的图标均提取自 imageres.dll，不在开源协议范围内，且将在下一个版本中替换。  
+例外：`assets` 下的图标均修改自 [Iconify Google Material Icons](https://icon-sets.iconify.design/ic/)，遵循 Apache 2.0 协议。  
 
 ### 🤝 贡献者
 
