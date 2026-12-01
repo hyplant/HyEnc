@@ -1,0 +1,20 @@
+#
+# https://help.github.com/articles/dealing-with-line-endings/
+#
+
+# Other files should use lf
+*    text=auto eol=lf encoding=UTF-8
+
+# Windows script files should use crlf
+*.bat    text eol=crlf encoding=GB18030
+*.ini    text eol=crlf encoding=UTF-16-LE
+
+# Binary files should be left untouched
+*.jar    binary
+*.so    binary
+*.o    binary
+*.out    binary
+*.dll    binary
+*.lib    binary
+*.exe    binary
+

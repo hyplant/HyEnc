@@ -1,0 +1,10 @@
+# MSYS2 runtime
+runtime/*
+!runtime/.gitkeep
+!runtime/ucrt64/
+runtime/ucrt64/*
+!runtime/ucrt64/opt/
+runtime/ucrt64/opt/*
+!runtime/ucrt64/opt/openssl/
+runtime/ucrt64/opt/openssl/*
+!runtime/ucrt64/opt/openssl/.gitkeep
