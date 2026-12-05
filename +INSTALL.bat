@@ -36,7 +36,7 @@ set "ScriptExecDecEncr2=\"!ScriptPath!\" Decrypt encr2 \"%%1\""
 set "ScriptExecDecLegacy=\"!ScriptPath!\" Decrypt legacy \"%%1\""
 set "ScriptExecKey=\"!ScriptPath!\" SetKey"
 echo.ScriptPath: !ScriptPath!
-set "UninstallerName=++卸载打开方式.bat"
+set "UninstallerName=+REMOVE.bat"
 set "UninstallerPath=!workdir!!UninstallerName!"
 set "UninstallerExec=\"!UninstallerPath!\""
 set "ModifyExec=!ScriptExecKey!"

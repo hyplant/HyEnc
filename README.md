@@ -47,8 +47,8 @@
 ```Text
 HyEncSK/                    # 项目根目录
 ├── main.bat                # ├── Windows 入口包装程序
-├── _INSTALL.bat            # ├── Windows 右键菜单安装程序
-├── _REMOVE.bat             # ├── Windows 右键菜单卸载程序
+├── +INSTALL.bat            # ├── Windows 右键菜单安装程序
+├── +REMOVE.bat             # ├── Windows 右键菜单卸载程序
 ├── assets/                 # ├── Windows 图标与注册表模板
 ├── runtime/                # ├── Windows 需要的 MSYS2 运行时环境
 │   └── ucrt64/opt/openssl/ # │   └── Windows 下 Openssl-GCM 安装位置
@@ -75,6 +75,7 @@ HyEncSK/                    # 项目根目录
 
 ### 📥 安装依赖
 
+**建议直接从 Releases 下载打包好的版本，无需额外安装依赖，注册右键菜单后即可使用。**  
 - 🧰 MSYS2 运行时环境  
   - 从 [Github](https://github.com/msys2/msys2-installer) 下载并用 7z 解压。  
   - 安装到 `runtime` 目录下。  
@@ -94,11 +95,11 @@ HyEncSK/                    # 项目根目录
 
 ### ▶️ 右键菜单集成
 
-- **以管理员身份运行 `_INSTALL.bat`，将完成以下安装：**  
+- **以管理员身份运行 `+INSTALL.bat`，将完成以下安装：**  
    - 注册新版格式 (`.sukisu`、`.sukim1`) 关联；  
    - 注册右键菜单，包含`加密` `解密` `设置密钥`子菜单；  
    - 在控制面板“程序和功能”中注册卸载信息。  
-- **以管理员身份运行 `_REMOVE.bat`，可删除文件关联和右键菜单**。  
+- **以管理员身份运行 `+REMOVE.bat`，可删除文件关联和右键菜单**。  
 
 ## 🚀 使用
 
