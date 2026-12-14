@@ -84,7 +84,7 @@ GetKey_keyGetSpecial() {
         echo "密钥：使用文件 ${special_name}/${keyname}" 1>&2
         key_data="$(cat "${keyfile}")"
     else
-        GetKey_Error_keyNotFound "${special_name}/${keyname}"
+        GetKey_Error_keySpecialNotFound "${special_name}/${keyname}"
     fi
     if [[ "${key_data}" == "" ]]
     then

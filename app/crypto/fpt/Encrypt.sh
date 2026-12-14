@@ -32,7 +32,7 @@ Main_crypto() {
         output_file="${input_file}${filename_ext}"
     fi
     HYENC_OUTPUT_FILE="${output_file}"
-    key_hex="$(GetKey_keyHexGet 32)"
+    key_hex="$(Fpt_keyHexGetSpecial)"
     if [[ "${key_hex}" == "" ]]
     then
         exit 1

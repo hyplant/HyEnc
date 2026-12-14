@@ -14,6 +14,19 @@ GetKey_Error_keyNotFound() {
     exit 1
 }
 
+# 特殊密钥不存在
+# 参数：密钥名称
+GetKey_Error_keySpecialNotFound() {
+    local keyname="$1"
+    Main_Error_header
+    echo "    加载密钥出错。" 1>&2
+    echo "    指定的特殊密钥 ${keyname} 不存在。" 1>&2
+    echo "    请确保指定的密钥文件存在且可读。" 1>&2
+    echo "    请注意：并非所有密钥都支持每个特殊模式。" 1>&2
+    read -s -p "按回车键退出。。。" 1>&2
+    exit 1
+}
+
 # 密钥长度错误
 GetKey_Error_keyLength() {
     Main_Error_header

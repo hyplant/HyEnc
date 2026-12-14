@@ -30,10 +30,12 @@ set "ScriptExecEncSkth=\"!ScriptPath!\" Encrypt skth \"%%1\""
 set "ScriptExecEncSkm1=\"!ScriptPath!\" Encrypt skm1 \"%%1\""
 set "ScriptExecEncEncr2=\"!ScriptPath!\" Encrypt encr2 \"%%1\""
 set "ScriptExecEncLegacy=\"!ScriptPath!\" Encrypt legacy \"%%1\""
+set "ScriptExecEncFpt=\"!ScriptPath!\" Encrypt fpt \"%%1\""
 set "ScriptExecDecSkth=\"!ScriptPath!\" Decrypt skth \"%%1\""
 set "ScriptExecDecSkm1=\"!ScriptPath!\" Decrypt skm1 \"%%1\""
 set "ScriptExecDecEncr2=\"!ScriptPath!\" Decrypt encr2 \"%%1\""
 set "ScriptExecDecLegacy=\"!ScriptPath!\" Decrypt legacy \"%%1\""
+set "ScriptExecDecFpt=\"!ScriptPath!\" Decrypt fpt \"%%1\""
 set "ScriptExecKey=\"!ScriptPath!\" SetKey"
 echo.ScriptPath: !ScriptPath!
 set "UninstallerName=+REMOVE.bat"
@@ -47,6 +49,7 @@ set "IconFileSkth=!workdir!assets\icon_file_skth.ico,0"
 set "IconFileSkm1=!workdir!assets\icon_file_skm1.ico,0"
 set "IconFileEncr2=!workdir!assets\icon_file_encr2.ico,0"
 set "IconFileLegacy=!workdir!assets\icon_file_legacy.ico,0"
+set "IconFileFpt=!workdir!assets\icon_file_fpt.ico,0"
 set "IconMenu=!workdir!assets\icon_menu.ico,0"
 set "IconMenuEnc=!workdir!assets\icon_menu_encrypt.ico,0"
 set "IconMenuDec=!workdir!assets\icon_menu_decrypt.ico,0"
@@ -80,6 +83,10 @@ reg add "HKEY_CLASSES_ROOT\*\shell\HyEncSK\ExtendedSubCommands\shell\HyEncSK_01_
 if NOT "%errorlevel%" equ "0" goto :errorReg
 reg add "HKEY_CLASSES_ROOT\*\shell\HyEncSK\ExtendedSubCommands\shell\HyEncSK_01_enc\ExtendedSubCommands\shell\HyEncSK_01_enc_04_legacy\command" /ve /t REG_SZ /d "!ScriptExecEncLegacy!" /f 1>NUL
 if NOT "%errorlevel%" equ "0" goto :errorReg
+reg add "HKEY_CLASSES_ROOT\*\shell\HyEncSK\ExtendedSubCommands\shell\HyEncSK_01_enc\ExtendedSubCommands\shell\HyEncSK_01_enc_05_fpt" /v "Icon" /t REG_SZ /d "!IconFileFpt!" /f 1>NUL
+if NOT "%errorlevel%" equ "0" goto :errorReg
+reg add "HKEY_CLASSES_ROOT\*\shell\HyEncSK\ExtendedSubCommands\shell\HyEncSK_01_enc\ExtendedSubCommands\shell\HyEncSK_01_enc_05_fpt\command" /ve /t REG_SZ /d "!ScriptExecEncFpt!" /f 1>NUL
+if NOT "%errorlevel%" equ "0" goto :errorReg
 reg add "HKEY_CLASSES_ROOT\*\shell\HyEncSK\ExtendedSubCommands\shell\HyEncSK_02_dec" /v "Icon" /t REG_SZ /d "!IconMenuDec!" /f 1>NUL
 if NOT "%errorlevel%" equ "0" goto :errorReg
 reg add "HKEY_CLASSES_ROOT\*\shell\HyEncSK\ExtendedSubCommands\shell\HyEncSK_02_dec\ExtendedSubCommands\shell\HyEncSK_02_dec_01_skth" /v "Icon" /t REG_SZ /d "!IconFileSkth!" /f 1>NUL
@@ -97,6 +104,10 @@ if NOT "%errorlevel%" equ "0" goto :errorReg
 reg add "HKEY_CLASSES_ROOT\*\shell\HyEncSK\ExtendedSubCommands\shell\HyEncSK_02_dec\ExtendedSubCommands\shell\HyEncSK_02_dec_04_legacy" /v "Icon" /t REG_SZ /d "!IconFileLegacy!" /f 1>NUL
 if NOT "%errorlevel%" equ "0" goto :errorReg
 reg add "HKEY_CLASSES_ROOT\*\shell\HyEncSK\ExtendedSubCommands\shell\HyEncSK_02_dec\ExtendedSubCommands\shell\HyEncSK_02_dec_04_legacy\command" /ve /t REG_SZ /d "!ScriptExecDecLegacy!" /f 1>NUL
+if NOT "%errorlevel%" equ "0" goto :errorReg
+reg add "HKEY_CLASSES_ROOT\*\shell\HyEncSK\ExtendedSubCommands\shell\HyEncSK_02_dec\ExtendedSubCommands\shell\HyEncSK_02_dec_05_fpt" /v "Icon" /t REG_SZ /d "!IconFileFpt!" /f 1>NUL
+if NOT "%errorlevel%" equ "0" goto :errorReg
+reg add "HKEY_CLASSES_ROOT\*\shell\HyEncSK\ExtendedSubCommands\shell\HyEncSK_02_dec\ExtendedSubCommands\shell\HyEncSK_02_dec_05_fpt\command" /ve /t REG_SZ /d "!ScriptExecDecFpt!" /f 1>NUL
 if NOT "%errorlevel%" equ "0" goto :errorReg
 reg add "HKEY_CLASSES_ROOT\*\shell\HyEncSK\ExtendedSubCommands\shell\HyEncSK_03_key" /v "Icon" /t REG_SZ /d "!IconMenuKey!" /f 1>NUL
 if NOT "%errorlevel%" equ "0" goto :errorReg

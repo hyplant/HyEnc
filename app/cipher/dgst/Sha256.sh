@@ -21,3 +21,21 @@ Sha256_dgst() {
     fi
     echo -n "${hash_hex}"
 }
+
+# 计算输入变量 SHA-256 摘要
+# 参数：输入文件
+# 输出：摘要HEX
+Sha256_dgstData() {
+    local input_data="$1"
+    local hash_hex=""
+    hash_hex="$(
+        printf '%s' "${input_data}" \
+          | openssl dgst -sha256 -hex \
+          | awk '{printf("%s",$NF)}'
+    )"
+    if [[ "${hash_hex}" == "" ]]
+    then
+        Cipher_Error_dgst
+    fi
+    echo -n "${hash_hex}"
+}
