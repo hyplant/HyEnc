@@ -5,7 +5,6 @@ INCLUDE_Aes256Ctr=""
 # AES-256-CTR加密
 
 source "${HYENC_DIR}/cipher/Cipher.sh"
-source "${HYENC_DIR}/cipher/aes_256_ctr/Aes256Ctr_Error.sh"
 
 # 加密输入文件
 # 参数：输入文件、输出文件、密钥HEX、偏移量HEX

@@ -52,6 +52,40 @@ GetKey_keyHexGet() {
     echo -n "${key_hex}"
 }
 
+GetKey_keyGetSpecial() {
+    local special_name="$1"
+    local keyname=""
+    local keyfile=""
+    local global_keyfile=""
+    local key_data=""
+    if [[ -f "${CONFIG_DIR}/key.txt" && -r "${CONFIG_DIR}/key.txt" ]]
+    then
+        keyname="$(cat "${CONFIG_DIR}/key.txt")"
+    fi
+    if [[ "${keyname}" == "" ]]
+    then
+        keyname="default"
+    fi
+    keyfile="${CONFIG_DIR}/keys/${special_name}/${keyname}.txt"
+    global_keyfile="${GLOBAL_DIR}/keys/${special_name}/${keyname}.txt"
+    if [[ -f "${global_keyfile}" && -r "${global_keyfile}" ]]
+    then
+        echo "密钥：使用全局 ${special_name}/${keyname}" 1>&2
+        key_data="$(cat "${global_keyfile}")"
+    elif [[ -f "${keyfile}" && -r "${keyfile}" ]]
+    then
+        echo "密钥：使用文件 ${special_name}/${keyname}" 1>&2
+        key_data="$(cat "${keyfile}")"
+    else
+        GetKey_Error_keyNotFound "${special_name}/${keyname}"
+    fi
+    if [[ "${key_data}" == "" ]]
+    then
+        GetKey_Error_keyLength
+    fi
+    echo -n "${key_data}"
+}
+
 GetKey_ivHexGet() {
     local byte_length="$1"
     local hex_length="$((${byte_length} * 2))"
@@ -68,8 +102,8 @@ GetKey_ivHexGet() {
     then
         keyname="default"
     fi
-    ivfile="${CONFIG_DIR}/keys/static_iv/${keyname}.txt"
-    global_ivfile="${GLOBAL_DIR}/keys/static_iv/${keyname}.txt"
+    ivfile="${CONFIG_DIR}/ivs/.static/${keyname}.txt"
+    global_ivfile="${GLOBAL_DIR}/ivs/.static/${keyname}.txt"
     if [[ -f "${ivfile}" && -r "${ivfile}" ]]
     then
         GetKey_Warn_ivStatic

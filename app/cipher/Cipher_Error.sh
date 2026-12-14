@@ -47,7 +47,7 @@ Cipher_Error_outputCreate() {
     Main_Error_header
     echo "    无法创建输出文件。" 1>&2
     echo "    请确保有权写入目标所在目录。" 1>&2
-    rm -f "${output_file}" 2>/dev/null
+    rm -f "${output_file}" "${output_tag}" "${output_tmp}" 2>/dev/null
     read -s -p "按回车键退出。。。" 1>&2
     exit 1
 }

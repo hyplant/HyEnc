@@ -1,8 +1,8 @@
 #!/bin/env bash
-test -v INCLUDE_Aes256Ctr_Error && return
-INCLUDE_Aes256Ctr_Error=""
+test -v INCLUDE_Aes256Cbc_Error && return
+INCLUDE_Aes256Cbc_Error=""
 
-Aes256Ctr_Error_tmpClean() {
+Aes256Cbc_Error_tmpClean() {
     local output_tmp="$1"
     Main_Error_header
     echo "    无法清理临时文件。" 1>&2

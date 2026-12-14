@@ -37,6 +37,6 @@ Cipher_readHexTail() {
     then
         Cipher_Error_hexRead
     fi
-    echo "末尾：读取成功" 1>&2
+    echo "校验：读取成功" 1>&2
     echo -n "${read_hex}"
 }
