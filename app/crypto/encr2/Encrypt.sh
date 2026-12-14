@@ -9,8 +9,7 @@ source "${HYENC_DIR}/cipher/aes_256_ctr/Aes256Ctr.sh"
 source "${HYENC_DIR}/cipher/dgst/Sha256.sh"
 source "${HYENC_DIR}/crypto/encr2/Encr2.sh"
 
-# 出错清理（encR2加密）
-# 参数：无，读取 HYENC_OUTPUT_FILE
+# 出错清理
 Main_cleanOnError() {
     local output_file="${HYENC_OUTPUT_FILE}"
     local output_tmp="${output_file}.tmp"
@@ -18,7 +17,7 @@ Main_cleanOnError() {
 }
 
 # 清理加密临时文件
-# 参数：$1 输出文件
+# 参数：输出文件
 Encr2Encrypt_cleanTmpFile() {
     local output_file="$1"
     local output_tmp="${output_file}.tmp"
@@ -31,8 +30,8 @@ Encr2Encrypt_cleanTmpFile() {
     echo "临时文件清理完成。" 1>&2
 }
 
-# 创建加密输出临时文件（复制输入文件并附上其摘要）
-# 参数：$1 输入文件、$2 输出文件
+# 创建加密输出临时文件
+# 参数：输入文件、输出文件
 Encr2Encrypt_createOutputFile() {
     local input_file="$1"
     local output_file="$2"
@@ -56,10 +55,9 @@ Encr2Encrypt_createOutputFile() {
 }
 
 # 加密入口
-# 参数：$1 输入文件、$2 密钥名称（未使用）
+# 参数：输入文件
 Main_crypto() {
     local input_file="$1"
-    local keyname="$2"
     local master_key_hex=""
     local kdf_info=""
     local key_hex=""

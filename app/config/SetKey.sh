@@ -5,8 +5,7 @@ INCLUDE_SetKey=""
 source "${HYENC_DIR}/config/GetKey.sh"
 source "${HYENC_DIR}/config/SetKey_Error.sh"
 
-# 初始化配置文件夹（目录与 key.txt）
-# 备注：无参数
+# 初始化配置文件夹
 SetKey_configInit() {
     echo "正在初始化配置文件夹..." 1>&2
     if [[ -e "${CONFIG_DIR}" && ! -d "${CONFIG_DIR}" ]]
@@ -37,10 +36,10 @@ SetKey_configInit() {
 }
 
 # 交互式选择密钥
-# 参数：$1 用户按键（交互读取）
-# stdin：选择结果（. 表示取消）
+# 输出：选择结果（.表示取消）
 SetKey_interactive() {
     local files=()
+    local dirs=()
     local file_cnt=""
     local page_cnt=""
     local page_num=""
@@ -48,6 +47,9 @@ SetKey_interactive() {
     local i=""
     local j=""
     local f=""
+    local d=""
+    local g=""
+    local u=""
     local selected=""
     echo "正在加载密钥列表..." 1>&2
     local global_files=()
@@ -86,6 +88,42 @@ SetKey_interactive() {
     done
     unset user_files
     unset override_files
+    local global_dirs=()
+    mapfile -t global_dirs < <(
+        find "${GLOBAL_DIR}/keys" -mindepth 1 -maxdepth 1 -type d 2>"/dev/null" \
+        | sort
+    )
+    if [[ "$?" != "0" ]]
+    then
+        SetKey_Error_interactive
+    fi
+    local user_dirs=()
+    mapfile -t user_dirs < <(
+        find "${CONFIG_DIR}/keys" -mindepth 1 -maxdepth 1 -type d 2>"/dev/null" \
+        | sort
+    )
+    if [[ "$?" != "0" ]]
+    then
+        SetKey_Error_interactive
+    fi
+    declare -A override_dirs
+    for d in "${global_dirs[@]}"
+    do
+        d="$(basename "${d}")"
+        dirs+=("${d}")
+        override_dirs["${d}"]="1"
+    done
+    unset global_dirs
+    for d in "${user_dirs[@]}"
+    do
+        d="$(basename "${d}")"
+        if [[ -z "${override_dirs[${d}]}" ]]
+        then
+            dirs+=("${d}")
+        fi
+    done
+    unset user_dirs
+    unset override_dirs
     file_cnt="${#files[@]}"
     page_cnt="$(( (${file_cnt} + 7) / 8 ))"
     page_num="1"
@@ -93,14 +131,45 @@ SetKey_interactive() {
     do
         clear 1>&2
         echo "(a/z 上下翻页，1~8 选择文件，q 退出)" 1>&2
+        echo "当前密钥：$(GetKey_keynameGet)" 1>&2
         i="$(( (${page_num} - 1) * 8 ))"
         echo "[${page_num}/${page_cnt}]" 1>&2
         echo "====================" 1>&2
         j=1
         for f in "${files[@]:${i}:8}"
         do
-            echo -n "${j}. " 1>&2
-            echo "${f##*/}" 1>&2
+            echo -n "${j}. (" 1>&2
+            if [[ -f "${GLOBAL_DIR}/keys/${f}.txt" ]]
+            then
+                echo -n "G" 1>&2
+            else
+                echo -n "U" 1>&2
+            fi
+            if [[ -f "${GLOBAL_DIR}/ivs/${f}.txt" ]]
+            then
+                echo -n "+" 1>&2
+            else
+                echo -n "-" 1>&2
+            fi
+            if [[ -f "${GLOBAL_DIR}/ivs/.static/${f}.txt" ]]
+            then
+                echo -n "!" 1>&2
+            else
+                echo -n "-" 1>&2
+            fi
+            echo -n " ," 1>&2
+            g=0; u=0
+            for d in "${dirs[@]:${i}:8}"
+            do
+                if [[ -f "${GLOBAL_DIR}/keys/${d}/${f}.txt" ]]
+                then
+                    g="$(( ${g} + 1 ))"
+                elif [[ -f "${CONFIG_DIR}/keys/${d}/${f}.txt" ]]
+                then
+                    u="$(( ${u} + 1 ))"
+                fi
+            done
+            echo "${g}.${u})  ${f}" 1>&2
             j="$((j + 1))"
         done
         echo "====================" 1>&2
@@ -129,7 +198,7 @@ SetKey_interactive() {
 }
 
 # 保存当前密钥名称
-# 参数：$1 密钥名称
+# 参数：密钥名称
 SetKey_configSave() {
     local keyname="$1"
     echo -n "${keyname}" >"${CONFIG_DIR}/key.txt"
@@ -140,8 +209,8 @@ SetKey_configSave() {
     echo "设置密钥成功。" 1>&2
 }
 
-# 配置入口（SetKey 子命令）
-# 参数：$1 密钥名称（可为空以交互选择）
+# 配置入口（SetKey子命令）
+# 参数：密钥名称（可选，为空时交互选择）
 Main_config() {
     local selected="$1"
     if [[ ! -d "${CONFIG_DIR}" || ! -d "${CONFIG_DIR}/keys" ]]

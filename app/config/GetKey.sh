@@ -18,7 +18,7 @@ else
 fi
 
 # 获取当前密钥名称
-# stdin：密钥名称（未配置时为 default）
+# 输出：密钥名称
 GetKey_keynameGet() {
     local keyname=""
     if [[ -f "${CONFIG_DIR}/key.txt" && -r "${CONFIG_DIR}/key.txt" ]]
@@ -33,8 +33,8 @@ GetKey_keynameGet() {
 }
 
 # 获取密钥HEX
-# 参数：$1 密钥长度（字节）
-# stdin：密钥HEX
+# 参数：密钥长度
+# 输出：密钥HEX
 GetKey_keyHexGet() {
     local byte_length="$1"
     local hex_length="$((${byte_length} * 2))"
@@ -63,9 +63,9 @@ GetKey_keyHexGet() {
     echo -n "${key_hex}"
 }
 
-# 获取特殊子目录下的密钥原始内容
-# 参数：$1 特殊名称
-# stdin：密钥内容
+# 获取特殊子目录下密钥原始内容
+# 参数：特殊目录名称
+# 输出：密钥内容
 GetKey_keyGetSpecial() {
     local special_name="$1"
     local keyname=""
@@ -94,8 +94,8 @@ GetKey_keyGetSpecial() {
 }
 
 # 获取（随机或固定）偏移量HEX
-# 参数：$1 偏移量长度（字节）
-# stdin：偏移量HEX
+# 参数：偏移量长度
+# 输出：偏移量HEX
 GetKey_ivHexGet() {
     local byte_length="$1"
     local hex_length="$((${byte_length} * 2))"
@@ -128,8 +128,8 @@ GetKey_ivHexGet() {
 }
 
 # 获取旧版固定偏移量HEX
-# 参数：$1 偏移量长度（字节）
-# stdin：偏移量HEX
+# 参数：偏移量长度
+# 输出：偏移量HEX
 GetKey_ivHexGetLegacy() {
     local byte_length="$1"
     local hex_length="$((${byte_length} * 2))"

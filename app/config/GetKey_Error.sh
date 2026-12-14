@@ -3,7 +3,7 @@ test -v INCLUDE_GetKey_Error && return
 INCLUDE_GetKey_Error=""
 
 # 密钥不存在
-# 参数：$1 密钥名称
+# 参数：密钥名称
 GetKey_Error_keyNotFound() {
     local keyname="$1"
     Main_Error_header
@@ -15,7 +15,6 @@ GetKey_Error_keyNotFound() {
 }
 
 # 密钥长度错误
-# 备注：无参数
 GetKey_Error_keyLength() {
     Main_Error_header
     echo "    密钥长度错误。" 1>&2
@@ -25,7 +24,7 @@ GetKey_Error_keyLength() {
 }
 
 # 偏移量不存在
-# 参数：$1 密钥名称
+# 参数：密钥名称
 GetKey_Error_ivNotFound() {
     local keyname="$1"
     Main_Error_header
@@ -38,7 +37,6 @@ GetKey_Error_ivNotFound() {
 }
 
 # 偏移量长度错误
-# 备注：无参数
 GetKey_Error_ivLength() {
     Main_Error_header
     echo "    偏移量长度错误。" 1>&2
@@ -50,7 +48,6 @@ GetKey_Error_ivLength() {
 }
 
 # 固定偏移量告警
-# 备注：无参数
 GetKey_Warn_ivStatic() {
     echo "    警告：正在使用固定的偏移量，这并不安全！" 1>&2
 }

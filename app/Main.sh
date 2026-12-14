@@ -7,14 +7,15 @@ HYENC_DIR="$(dirname "$(realpath "$0")")"
 source "${HYENC_DIR}/Main_Error.sh"
 
 # 出错清理占位函数
-# 参数：$1 输出文件（可选，未定义时由各实现读取 HYENC_OUTPUT_FILE）
-# 备注：各加解密实现会覆盖此函数，清理该实现产生的全部中间和最终文件
+# 备注：要清理的临时文件应当读取HYENC_OUTPUT_FILE
+# 备注：各加解密实现会覆盖此函数，清理该实现产生的临时文件
+HYENC_OUTPUT_FILE=""
 Main_cleanOnError() {
     echo "    警告：临时文件清理未定义。" 1>&2
 }
 
 # 调用指定加解密实现
-# 参数：$1 动作（Encrypt/Decrypt）、$2 加解密模式、$3 目标文件
+# 参数：Encrypt/Decrypt、加解密模式、目标文件
 Main_cryptoCall() {
     local action="$1"
     local mode="$2"
@@ -37,11 +38,11 @@ Main_cryptoCall() {
     fi
 }
 
-# 主入口（命令行解析与分发）
-# 参数：$1 子命令、$2... 子命令参数
+# 主入口（命令行解析与子命令分发）
+# 参数：子命令、子命令参数...
 main() {
     local action="$1"
-    echo "HyEncSK 加解密 3.0" 1>&2
+    echo "HyEncSK 加解密 3.1" 1>&2
     if [[ "${action}" == "help" || "${action}" == "Help" \
       || "${action}" == "--help" || "${action}" == "-help" \
       || "${action}" == "-h" || "${action}" == "/?" ]]

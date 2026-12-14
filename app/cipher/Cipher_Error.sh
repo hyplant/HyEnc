@@ -3,7 +3,7 @@ test -v INCLUDE_Cipher_Error && return
 INCLUDE_Cipher_Error=""
 
 # 加密过程出错
-# 参数：$1 输出文件
+# 参数：输出文件
 Cipher_Error_encrypt() {
     local output_file="$1"
     Main_Error_header
@@ -18,7 +18,7 @@ Cipher_Error_encrypt() {
 }
 
 # 解密过程出错
-# 参数：$1 输出文件
+# 参数：输出文件
 Cipher_Error_decrypt() {
     local output_file="$1"
     Main_Error_header

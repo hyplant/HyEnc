@@ -2,15 +2,15 @@
 test -v INCLUDE_FileChecker && return
 INCLUDE_FileChecker=""
 
-# 输入/输出文件检查工具类
+# 输入/输出文件检查工具
 # 用于检查输入/输出文件是否符合要求
 # 以及提供计算文件大小相关功能
 
 source "${HYENC_DIR}/util/FileChecker_Error.sh"
 
 # 输入文件检查
-# 参数：$1 输入文件、$2 头部字符串（可选）、$3 文件后缀（可选）、$4 最小文件大小（可选）
-# 备注：要处理最大大小，可使用 get_file_size
+# 参数：输入文件、头部字符串（可选）、文件后缀（可选）、最小文件大小（可选）
+# 备注：要处理最大大小，可使用sizeHexGet
 FileChecker_inputCheck() {
     local input_file="$1"
     local header_str="$2"
@@ -51,7 +51,7 @@ FileChecker_inputCheck() {
 }
 
 # 输出文件检查
-# 参数：$1 输出文件、$2 预期文件大小（可选）
+# 参数：输出文件、预期文件大小（可选）
 FileChecker_outputCheck() {
     local output_file="$1"
     local expected_size="$2"
@@ -74,8 +74,8 @@ FileChecker_outputCheck() {
 }
 
 # 获取文件大小HEX
-# 参数：$1 输入文件、$2 最大文件大小（可选）
-# stdin：文件大小HEX（8字节）
+# 参数：输入文件、最大文件大小（可选）
+# 输出：文件大小HEX（8字节）
 FileChecker_sizeHexGet() {
     local input_file="$1"
     local max_size="$2"
@@ -92,8 +92,8 @@ FileChecker_sizeHexGet() {
 }
 
 # 计算文件大小
-# 参数：$1 文件大小HEX
-# stdin：文件大小DEC
+# 参数：文件大小HEX
+# 输出：文件大小DEC
 FileChecker_sizeDecCalc() {
     local size_hex="$1"
     local size_dec=""

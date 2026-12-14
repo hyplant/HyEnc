@@ -5,8 +5,8 @@ INCLUDE_Encr2=""
 source "${HYENC_DIR}/crypto/encr2/Encr2_Error.sh"
 
 # 派生密钥
-# 参数：$1 密钥HEX、$2 KDF信息、$3 派生长度（字节）
-# stdin：派生HEX
+# 参数：密钥HEX、KDF信息、派生长度
+# 输出：派生HEX
 Encr2_kdfHex() {
     local master_key_hex="$1"
     local kdf_info="$2"

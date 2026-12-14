@@ -2,14 +2,14 @@
 test -v INCLUDE_FileStruct && return
 INCLUDE_FileStruct=""
 
-# 文件结构处理工具类
+# 文件结构处理工具
 # 用于组装、分拆、裁剪输入输出文件
 # 以及提供创建输出文件相关功能
 
 source "${HYENC_DIR}/util/FileStruct_Error.sh"
 
-# 创建输出文件（写入头部内容）
-# 参数：$1 输出文件、$2 头部字符串、$3 偏移量HEX、$4 原始数据大小HEX（可选）
+# 创建输出文件（写入文件头）
+# 参数：输出文件、头部字符串、偏移量HEX、原始数据大小HEX（可选）
 FileStruct_outputCreate() {
     local output_file="$1"
     local header_str="$2"
@@ -39,8 +39,8 @@ FileStruct_outputCreate() {
     echo "输出：${output_file}" 1>&2
 }
 
-# 组装输出文件（将指定临时文件按顺序追加到输出文件）
-# 参数：$1 输出文件、$2... 要追加的临时文件列表
+# 组装输出文件（将临时文件按顺序追加到输出）
+# 参数：输出文件、要追加的临时文件列表...
 FileStruct_assembleOutputFile() {
     local output_file="$1"
     shift
@@ -57,8 +57,8 @@ FileStruct_assembleOutputFile() {
     echo "输出文件组装完成。" 1>&2
 }
 
-# 分拆文件尾部（跳过开头与末尾指定字节，保留区间末尾的tag_length字节写入tag，其余写入tmp）
-# 参数：$1 输入文件、$2 输出文件、$3 跳过开头字节数、$4 跳过末尾字节数、$5 tag长度
+# 分拆文件尾部（末尾指定长的字节视为tag，其余写入tmp）
+# 参数：输入文件、输出文件、跳过开头字节数、跳过末尾字节数、tag长度
 FileStruct_splitFileTail() {
     local input_file="$1"
     local output_file="$2"
@@ -87,8 +87,8 @@ FileStruct_splitFileTail() {
     echo "输出：${output_file}" 1>&2
 }
 
-# 分拆文件开头（跳过开头与末尾指定字节，保留区间头部的tag_length字节写入tag，其余写入tmp）
-# 参数：$1 输入文件、$2 输出文件、$3 跳过开头字节数、$4 跳过末尾字节数、$5 tag长度
+# 分拆文件开头（头部指定长的字节视为tag，其余写入tmp）
+# 参数：输入文件、输出文件、跳过开头字节数、跳过末尾字节数、tag长度
 FileStruct_splitFileHead() {
     local input_file="$1"
     local output_file="$2"
@@ -116,7 +116,7 @@ FileStruct_splitFileHead() {
 }
 
 # 裁剪文件头部（跳过开头指定字节，其余写入输出临时文件）
-# 参数：$1 输入文件、$2 输出文件、$3 跳过开头字节数
+# 参数：输入文件、输出文件、跳过开头字节数
 FileStruct_stripFileHead() {
     local input_file="$1"
     local output_file="$2"
@@ -132,7 +132,7 @@ FileStruct_stripFileHead() {
 }
 
 # 裁剪文件尾部（跳过末尾指定字节，其余写入输出临时文件）
-# 参数：$1 输入文件、$2 输出文件、$3 跳过末尾字节数
+# 参数：输入文件、输出文件、跳过末尾字节数
 FileStruct_stripFileTail() {
     local input_file="$1"
     local output_file="$2"

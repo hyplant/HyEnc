@@ -5,8 +5,8 @@ INCLUDE_Sha256=""
 source "${HYENC_DIR}/cipher/Cipher.sh"
 
 # 计算文件 SHA-256 摘要
-# 参数：$1 输入文件
-# stdin：摘要HEX
+# 参数：输入文件
+# 输出：摘要HEX
 Sha256_dgst() {
     local input_file="$1"
     local hash_hex=""

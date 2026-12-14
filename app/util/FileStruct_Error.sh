@@ -3,7 +3,7 @@ test -v INCLUDE_FileStruct_Error && return
 INCLUDE_FileStruct_Error=""
 
 # 创建输出文件失败
-# 参数：$1 输出文件
+# 参数：输出文件
 FileStruct_Error_outputCreate() {
     local output_file="$1"
     Main_Error_header
@@ -15,7 +15,7 @@ FileStruct_Error_outputCreate() {
 }
 
 # 组装输出文件失败
-# 参数：$1 输出文件
+# 参数：输出文件
 FileStruct_Error_outputAssemble() {
     local output_file="$1"
     Main_Error_header
@@ -29,7 +29,7 @@ FileStruct_Error_outputAssemble() {
 }
 
 # 分拆输入文件失败
-# 参数：$1 输出文件
+# 参数：输出文件
 FileStruct_Error_inputSplit() {
     local output_file="$1"
     Main_Error_header
@@ -42,7 +42,7 @@ FileStruct_Error_inputSplit() {
 }
 
 # 处理输出文件失败
-# 参数：$1 输出文件
+# 参数：输出文件
 FileStruct_Error_outputStrip() {
     local output_file="$1"
     Main_Error_header
@@ -54,7 +54,7 @@ FileStruct_Error_outputStrip() {
 }
 
 # 清理临时文件失败告警
-# 参数：$1 临时文件
+# 参数：临时文件
 FileStruct_Warn_tmpClean() {
     local output_tmp="$1"
     echo "    警告：无法清理临时文件。" 1>&2

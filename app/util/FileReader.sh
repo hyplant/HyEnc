@@ -2,14 +2,14 @@
 test -v INCLUDE_FileReader && return
 INCLUDE_FileReader=""
 
-# 文件读取工具类
+# 文件读取工具
 # 用于从文件中读取指定位置的字节
 
 source "${HYENC_DIR}/util/FileReader_Error.sh"
 
 # 从文件头部读取字节
-# 参数：$1 输入文件、$2 跳过头部字节数、$3 读取长度、$4 成功提示名称（可选）
-# stdin：读取到的字节HEX
+# 参数：输入文件、跳过头部字节数、读取长度、成功提示名称（可选）
+# 输出：读取到的字节HEX
 FileReader_readHexHead() {
     local input_file="$1"
     local skip_head="$2"
@@ -24,13 +24,16 @@ FileReader_readHexHead() {
     then
         FileReader_Error_hexRead
     fi
-    echo "${hint_name}：读取成功" 1>&2
+    if [[ "${hint_name}" != "" ]]
+    then
+        echo "${hint_name}：读取成功" 1>&2
+    fi
     echo -n "${read_hex}"
 }
 
 # 从文件尾部读取字节
-# 参数：$1 输入文件、$2 跳过尾部字节数、$3 读取长度、$4 成功提示名称（可选）
-# stdin：读取到的字节HEX
+# 参数：输入文件、跳过尾部字节数、读取长度、成功提示名称（可选）
+# 输出：读取到的字节HEX
 FileReader_readHexTail() {
     local input_file="$1"
     local skip_tail="$2"
@@ -45,6 +48,9 @@ FileReader_readHexTail() {
     then
         FileReader_Error_hexRead
     fi
-    echo "${hint_name}：读取成功" 1>&2
+    if [[ "${hint_name}" != "" ]]
+    then
+        echo "${hint_name}：读取成功" 1>&2
+    fi
     echo -n "${read_hex}"
 }

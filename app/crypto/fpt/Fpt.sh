@@ -4,8 +4,7 @@ INCLUDE_Fpt=""
 
 source "${HYENC_DIR}/util/FileStruct.sh"
 
-# 清理临时文件（FPT 模式的 .tmp）
-# 参数：$1 输出文件
+# 清理临时文件
 Fpt_cleanTmpFile() {
     local output_file="$1"
     local output_tmp="${output_file}.tmp"

@@ -8,7 +8,7 @@ source "${HYENC_DIR}/cipher/Cipher.sh"
 source "${HYENC_DIR}/cipher/aes_256_gcm/Aes256Gcm_Error.sh"
 
 # 加密输入文件
-# 参数：$1 输入文件、$2 输出文件、$3 密钥HEX、$4 偏移量HEX
+# 参数：输入文件、输出文件、密钥HEX、偏移量HEX
 Aes256Gcm_encryptFile() {
     local input_file="$1"
     local output_file="$2"
@@ -28,8 +28,8 @@ Aes256Gcm_encryptFile() {
 }
 
 # 解密输入文件
-# 参数：$1 输入文件、$2 输出文件、$3 密钥HEX、$4 偏移量HEX
-# return：openssl错误等级（解密gcm模式下这很重要）
+# 参数：输入文件、输出文件、密钥HEX、偏移量HEX
+# 返回：openssl错误码（解密gcm模式下这很重要）
 Aes256Gcm_decryptFile() {
     local input_file="$1"
     local output_file="$2"

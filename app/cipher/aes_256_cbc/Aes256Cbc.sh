@@ -7,7 +7,7 @@ INCLUDE_Aes256Cbc=""
 source "${HYENC_DIR}/cipher/Cipher.sh"
 
 # 加密输入文件
-# 参数：$1 输入文件、$2 输出文件、$3 密钥HEX、$4 偏移量HEX
+# 参数：输入文件、输出文件、密钥HEX、偏移量HEX
 Aes256Cbc_encryptFile() {
     local input_file="$1"
     local output_file="$2"
@@ -25,7 +25,7 @@ Aes256Cbc_encryptFile() {
 }
 
 # 解密输入文件
-# 参数：$1 输入文件、$2 输出文件、$3 密钥HEX、$4 偏移量HEX
+# 参数：输入文件、输出文件、密钥HEX、偏移量HEX
 Aes256Cbc_decryptFile() {
     local input_file="$1"
     local output_file="$2"

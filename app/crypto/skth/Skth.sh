@@ -4,8 +4,8 @@ INCLUDE_Skth=""
 
 source "${HYENC_DIR}/util/FileStruct.sh"
 
-# 清理临时文件（SKTH 模式的 .tmp 与 .tag）
-# 参数：$1 输出文件
+# 清理临时文件
+# 参数：输出文件
 Skth_cleanTmpFile() {
     local output_file="$1"
     local output_tag="${output_file}.tag"

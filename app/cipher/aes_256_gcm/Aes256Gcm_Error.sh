@@ -3,7 +3,7 @@ test -v INCLUDE_Aes256Gcm_Error && return
 INCLUDE_Aes256Gcm_Error=""
 
 # 清理临时文件失败告警
-# 参数：$1 临时文件
+# 参数：临时文件
 Aes256Gcm_Warn_tmpClean() {
     local output_tmp="$1"
     echo "    警告：无法清理临时文件。" 1>&2

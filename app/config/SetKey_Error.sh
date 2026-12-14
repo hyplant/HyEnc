@@ -3,7 +3,6 @@ test -v INCLUDE_SetKey_Error && return
 INCLUDE_SetKey_Error=""
 
 # 初始化配置出错
-# 备注：无参数
 SetKey_Error_configInit() {
     Main_Error_header
     echo "    初始化配置出错。" 1>&2
@@ -13,7 +12,6 @@ SetKey_Error_configInit() {
 }
 
 # 加载密钥列表出错
-# 备注：无参数
 SetKey_Error_interactive() {
     Main_Error_header
     echo "    加载密钥列表出错。" 1>&2
@@ -23,7 +21,6 @@ SetKey_Error_interactive() {
 }
 
 # 选择密钥出错
-# 备注：无参数
 SetKey_Error_keySelect() {
     Main_Error_header
     echo "    选择密钥时出错。" 1>&2
@@ -34,7 +31,6 @@ SetKey_Error_keySelect() {
 }
 
 # 保存配置出错
-# 备注：无参数
 SetKey_Error_configSave() {
     Main_Error_header
     echo "    设置密钥出错。" 1>&2
