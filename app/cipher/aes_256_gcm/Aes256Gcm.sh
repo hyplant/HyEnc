@@ -7,31 +7,8 @@ INCLUDE_Aes256Gcm=""
 source "${HYENC_DIR}/cipher/Cipher.sh"
 source "${HYENC_DIR}/cipher/aes_256_gcm/Aes256Gcm_Error.sh"
 
-# 分割输入文件为加密数据和验证标签
-# 参数：输入文件、输出文件、跳过头部字节数
-Aes256Gcm_splitInputFile() {
-    local input_file="$1"
-    local output_file="$2"
-    local skip_head="$3"
-    local tag_length="16"
-    local output_tag="${output_file}.tag"
-    local output_tmp="${output_file}.tmp"
-    echo "正在准备输出..." 1>&2
-    tail -c "+$(( ${skip_head} + 1 ))" "${input_file}" | head -c "-${tag_length}" >"${output_tmp}"
-    if [[ "$?" != "0" ]]
-    then
-        Aes256Gcm_Error_inputSplit "${output_file}"
-    fi
-    tail -c "${tag_length}" "${input_file}" >"${output_tag}"
-    if [[ "$?" != "0" ]]
-    then
-        Aes256Gcm_Error_inputSplit "${output_file}"
-    fi
-    echo "输出：${output_file}" 1>&2
-}
-
 # 加密输入文件
-# 参数：输入文件、输出文件、密钥HEX、偏移量HEX
+# 参数：$1 输入文件、$2 输出文件、$3 密钥HEX、$4 偏移量HEX
 Aes256Gcm_encryptFile() {
     local input_file="$1"
     local output_file="$2"
@@ -51,8 +28,8 @@ Aes256Gcm_encryptFile() {
 }
 
 # 解密输入文件
-# 参数：输入文件、输出文件、密钥HEX、偏移量HEX
-# 返回：openssl错误等级（解密gcm模式下这很重要）
+# 参数：$1 输入文件、$2 输出文件、$3 密钥HEX、$4 偏移量HEX
+# return：openssl错误等级（解密gcm模式下这很重要）
 Aes256Gcm_decryptFile() {
     local input_file="$1"
     local output_file="$2"
@@ -82,44 +59,4 @@ Aes256Gcm_decryptFile() {
     fi
     echo "解密完成。" 1>&2
     return "${errorlevel}"
-}
-
-# 组装输出文件
-# 参数：输出文件
-Aes256Gcm_assembleOutputFile() {
-    local output_file="$1"
-    local output_tag="${output_file}.tag"
-    local output_tmp="${output_file}.tmp"
-    echo "正在组装输出文件..." 1>&2
-    cat "${output_tmp}" >>"${output_file}"
-    if [[ "$?" != "0" ]]
-    then
-        Aes256Gcm_Error_outputAssemble "${output_file}"
-    fi
-    cat "${output_tag}" >>"${output_file}"
-    if [[ "$?" != "0" ]]
-    then
-        Aes256Gcm_Error_outputAssemble "${output_file}"
-    fi
-    echo "输出文件组装完成。" 1>&2
-}
-
-# 清理临时文件
-# 参数：输出文件
-Aes256Gcm_cleanTmpFile() {
-    local output_file="$1"
-    local output_tag="${output_file}.tag"
-    local output_tmp="${output_file}.tmp"
-    echo "正在清理临时文件..." 1>&2
-    rm -f "${output_tmp}"
-    if [[ "$?" != "0" ]]
-    then
-        Aes256Gcm_Error_tmpClean "${output_tmp}"
-    fi
-    rm -f "${output_tag}"
-    if [[ "$?" != "0" ]]
-    then
-        Aes256Gcm_Error_tmpClean "${output_tag}"
-    fi
-    echo "临时文件清理完成。" 1>&2
 }

@@ -2,11 +2,15 @@
 test -v INCLUDE_Main_Error && return
 INCLUDE_Main_Error=""
 
+# 输出错误标题
+# 备注：无参数
 Main_Error_header() {
     echo "" 1>&2
     echo "========== 出现错误 ==========" 1>&2
 }
 
+# 不存在的子命令
+# 备注：无参数
 Main_Error_action() {
     Main_Error_header
     echo "不存在的子命令。" 1>&2
@@ -16,6 +20,8 @@ Main_Error_action() {
     exit 1
 }
 
+# 不存在的加解密模式
+# 备注：无参数
 Main_Error_mode() {
     Main_Error_header
     echo "不存在的的加解密模式。" 1>&2
@@ -28,6 +34,8 @@ Main_Error_mode() {
     exit 1
 }
 
+# 显示帮助信息
+# 备注：无参数
 Main_Info_help() {
     echo "用法: main.sh <子命令> ..." 1>&2
     echo "子命令:" 1>&2
@@ -46,6 +54,8 @@ Main_Info_help() {
     echo "" 1>&2
 }
 
+# 打印整数版本号
+# 备注：无参数，输出到 stderr
 Main_Info_version() {
     echo -n "30000" 1>&2
 }

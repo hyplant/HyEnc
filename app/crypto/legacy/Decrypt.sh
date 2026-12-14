@@ -6,6 +6,17 @@ source "${HYENC_DIR}/config/GetKey.sh"
 source "${HYENC_DIR}/util/FileChecker.sh"
 source "${HYENC_DIR}/cipher/aes_256_ctr/Aes256Ctr.sh"
 
+# 出错清理（encR1解密）
+# 参数：无，读取 HYENC_OUTPUT_FILE
+Main_cleanOnError() {
+    local output_file="${HYENC_OUTPUT_FILE}"
+    local output_tag="${output_file}.tag"
+    local output_tmp="${output_file}.tmp"
+    rm -f "${output_file}" "${output_tag}" "${output_tmp}" 2>/dev/null
+}
+
+# 解密入口
+# 参数：$1 输入文件、$2 密钥名称（未使用）
 Main_crypto() {
     local input_file="$1"
     local keyname="$2"
@@ -16,6 +27,7 @@ Main_crypto() {
     echo "正在准备 encR1 解密..." 1>&2
     FileChecker_inputCheck "${input_file}" "" "${filename_ext}" ""
     output_file="${input_file%${filename_ext}}"
+    HYENC_OUTPUT_FILE="${output_file}"
     key_hex="$(GetKey_keyHexGet 32)"
     if [[ "${key_hex}" == "" ]]
     then

@@ -4,31 +4,20 @@ INCLUDE_FptEncrypt=""
 
 source "${HYENC_DIR}/config/GetKey.sh"
 source "${HYENC_DIR}/util/FileChecker.sh"
+source "${HYENC_DIR}/util/FileStruct.sh"
 source "${HYENC_DIR}/cipher/aes_256_cbc/Aes256Cbc.sh"
+source "${HYENC_DIR}/crypto/fpt/Fpt.sh"
 
-FptEncrypt_outputCreate() {
-    local iv_hex="$2"
-    local output_file="$3"
-    echo -n "${iv_hex}" | xxd -r -p >"${output_file}"
-    if [[ "$?" != "0" ]]
-    then
-        Cipher_Error_outputCreate "${output_file}"
-    fi
-    echo "输出：${output_file}" 1>&2
-}
-
-FptEncrypt_assembleOutputFile() {
-    local output_file="$1"
+# 出错清理（FPT加密）
+# 参数：无，读取 HYENC_OUTPUT_FILE
+Main_cleanOnError() {
+    local output_file="${HYENC_OUTPUT_FILE}"
     local output_tmp="${output_file}.tmp"
-    echo "正在组装输出文件..." 1>&2
-    cat "${output_tmp}" >>"${output_file}"
-    if [[ "$?" != "0" ]]
-    then
-        Aes256Gcm_Error_outputAssemble "${output_file}"
-    fi
-    echo "输出文件组装完成。" 1>&2
+    rm -f "${output_file}" "${output_tmp}" 2>/dev/null
 }
 
+# 加密入口
+# 参数：$1 输入文件、$2 密钥名称（未使用）
 Main_crypto() {
     local input_file="$1"
     local keyname="$2"
@@ -44,6 +33,7 @@ Main_crypto() {
     else
         output_file="${input_file}${filename_ext}"
     fi
+    HYENC_OUTPUT_FILE="${output_file}"
     key_hex="$(GetKey_keyHexGet 32)"
     if [[ "${key_hex}" == "" ]]
     then
@@ -54,10 +44,10 @@ Main_crypto() {
     then
         exit 1
     fi
-    FptEncrypt_outputCreate "${header_str}" "${iv_hex}" "${output_file}"
+    FileStruct_outputCreate "${output_file}" "" "${iv_hex}"
     Aes256Cbc_encryptFile "${input_file}" "${output_file}.tmp" "${key_hex}" "${iv_hex}"
-    FptEncrypt_assembleOutputFile "${output_file}"
-    Aes256Cbc_cleanTmpFile "${output_file}"
+    FileStruct_assembleOutputFile "${output_file}" "${output_file}.tmp"
+    Fpt_cleanTmpFile "${output_file}"
     echo "文件加密成功！" 1>&2
     read -s -t 3 -p "按回车键退出。。。" 1>&2
 }

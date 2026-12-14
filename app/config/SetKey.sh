@@ -5,6 +5,8 @@ INCLUDE_SetKey=""
 source "${HYENC_DIR}/config/GetKey.sh"
 source "${HYENC_DIR}/config/SetKey_Error.sh"
 
+# 初始化配置文件夹（目录与 key.txt）
+# 备注：无参数
 SetKey_configInit() {
     echo "正在初始化配置文件夹..." 1>&2
     if [[ -e "${CONFIG_DIR}" && ! -d "${CONFIG_DIR}" ]]
@@ -34,6 +36,9 @@ SetKey_configInit() {
     echo "配置文件夹已初始化。" 1>&2
 }
 
+# 交互式选择密钥
+# 参数：$1 用户按键（交互读取）
+# stdin：选择结果（. 表示取消）
 SetKey_interactive() {
     local files=()
     local file_cnt=""
@@ -123,6 +128,8 @@ SetKey_interactive() {
     done
 }
 
+# 保存当前密钥名称
+# 参数：$1 密钥名称
 SetKey_configSave() {
     local keyname="$1"
     echo -n "${keyname}" >"${CONFIG_DIR}/key.txt"
@@ -133,6 +140,8 @@ SetKey_configSave() {
     echo "设置密钥成功。" 1>&2
 }
 
+# 配置入口（SetKey 子命令）
+# 参数：$1 密钥名称（可为空以交互选择）
 Main_config() {
     local selected="$1"
     if [[ ! -d "${CONFIG_DIR}" || ! -d "${CONFIG_DIR}/keys" ]]

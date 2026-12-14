@@ -17,13 +17,10 @@ else
     GLOBAL_DIR="/etc/HyEncSK"
 fi
 
-GetKey_keyHexGet() {
-    local byte_length="$1"
-    local hex_length="$((${byte_length} * 2))"
+# 获取当前密钥名称
+# stdin：密钥名称（未配置时为 default）
+GetKey_keynameGet() {
     local keyname=""
-    local keyfile=""
-    local global_keyfile=""
-    local key_hex=""
     if [[ -f "${CONFIG_DIR}/key.txt" && -r "${CONFIG_DIR}/key.txt" ]]
     then
         keyname="$(cat "${CONFIG_DIR}/key.txt")"
@@ -32,6 +29,20 @@ GetKey_keyHexGet() {
     then
         keyname="default"
     fi
+    echo -n "${keyname}"
+}
+
+# 获取密钥HEX
+# 参数：$1 密钥长度（字节）
+# stdin：密钥HEX
+GetKey_keyHexGet() {
+    local byte_length="$1"
+    local hex_length="$((${byte_length} * 2))"
+    local keyname=""
+    local keyfile=""
+    local global_keyfile=""
+    local key_hex=""
+    keyname="$(GetKey_keynameGet)"
     keyfile="${CONFIG_DIR}/keys/${keyname}.txt"
     global_keyfile="${GLOBAL_DIR}/keys/${keyname}.txt"
     if [[ -f "${global_keyfile}" && -r "${global_keyfile}" ]]
@@ -52,20 +63,16 @@ GetKey_keyHexGet() {
     echo -n "${key_hex}"
 }
 
+# 获取特殊子目录下的密钥原始内容
+# 参数：$1 特殊名称
+# stdin：密钥内容
 GetKey_keyGetSpecial() {
     local special_name="$1"
     local keyname=""
     local keyfile=""
     local global_keyfile=""
     local key_data=""
-    if [[ -f "${CONFIG_DIR}/key.txt" && -r "${CONFIG_DIR}/key.txt" ]]
-    then
-        keyname="$(cat "${CONFIG_DIR}/key.txt")"
-    fi
-    if [[ "${keyname}" == "" ]]
-    then
-        keyname="default"
-    fi
+    keyname="$(GetKey_keynameGet)"
     keyfile="${CONFIG_DIR}/keys/${special_name}/${keyname}.txt"
     global_keyfile="${GLOBAL_DIR}/keys/${special_name}/${keyname}.txt"
     if [[ -f "${global_keyfile}" && -r "${global_keyfile}" ]]
@@ -86,6 +93,9 @@ GetKey_keyGetSpecial() {
     echo -n "${key_data}"
 }
 
+# 获取（随机或固定）偏移量HEX
+# 参数：$1 偏移量长度（字节）
+# stdin：偏移量HEX
 GetKey_ivHexGet() {
     local byte_length="$1"
     local hex_length="$((${byte_length} * 2))"
@@ -94,14 +104,7 @@ GetKey_ivHexGet() {
     local global_ivfile=""
     local iv_hex=""
     iv_hex="$(openssl rand -hex ${byte_length})"
-    if [[ -f "${CONFIG_DIR}/key.txt" && -r "${CONFIG_DIR}/key.txt" ]]
-    then
-        keyname="$(cat "${CONFIG_DIR}/key.txt")"
-    fi
-    if [[ "${keyname}" == "" ]]
-    then
-        keyname="default"
-    fi
+    keyname="$(GetKey_keynameGet)"
     ivfile="${CONFIG_DIR}/ivs/.static/${keyname}.txt"
     global_ivfile="${GLOBAL_DIR}/ivs/.static/${keyname}.txt"
     if [[ -f "${ivfile}" && -r "${ivfile}" ]]
@@ -124,6 +127,9 @@ GetKey_ivHexGet() {
     echo -n "${iv_hex}"
 }
 
+# 获取旧版固定偏移量HEX
+# 参数：$1 偏移量长度（字节）
+# stdin：偏移量HEX
 GetKey_ivHexGetLegacy() {
     local byte_length="$1"
     local hex_length="$((${byte_length} * 2))"
@@ -131,14 +137,7 @@ GetKey_ivHexGetLegacy() {
     local ivfile=""
     local global_ivfile=""
     local iv_hex=""
-    if [[ -f "${CONFIG_DIR}/key.txt" && -r "${CONFIG_DIR}/key.txt" ]]
-    then
-        keyname="$(cat "${CONFIG_DIR}/key.txt")"
-    fi
-    if [[ "${keyname}" == "" ]]
-    then
-        keyname="default"
-    fi
+    keyname="$(GetKey_keynameGet)"
     ivfile="${CONFIG_DIR}/ivs/${keyname}.txt"
     global_ivfile="${GLOBAL_DIR}/ivs/${keyname}.txt"
     if [[ -f "${ivfile}" && -r "${ivfile}" ]]
